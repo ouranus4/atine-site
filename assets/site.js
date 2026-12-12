@@ -289,7 +289,7 @@ els.forEach(function(el){io.observe(el);});
 /* v93: living hero video — wide on desktop, tall on phones */
 (function(){
   var v=document.querySelector('.hero2 .hero-vid');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var tall=matchMedia('(max-width:860px)').matches,n=tall?'hero_life_tall':'hero_life_wide';
+  var tall=matchMedia('(max-width:860px)').matches,n=tall?'hero_tall':'hero_wide';
   var c=v.canPlayType('video/webm; codecs="vp9"')?'webm':'mp4';
   v.src='assets/video/'+n+'.'+c+'?v=102';
   v.addEventListener('playing',function(){v.classList.add('on');var h=document.querySelector('.hero2');if(h)h.classList.add('vid-on')});
