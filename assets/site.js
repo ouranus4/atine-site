@@ -291,7 +291,7 @@ els.forEach(function(el){io.observe(el);});
   var v=document.querySelector('.hero2 .hero-vid');if(!v||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var tall=matchMedia('(max-width:860px)').matches,n=tall?'hero_tall':'hero_wide';
   var c=v.canPlayType('video/webm; codecs="vp9"')?'webm':'mp4';
-  v.src='assets/video/'+n+'.'+c+'?v=102';
+  v.src='assets/video/'+n+'.'+c+'?v=104';
   v.addEventListener('playing',function(){v.classList.add('on');var h=document.querySelector('.hero2');if(h)h.classList.add('vid-on')});
   function fit(){var im=document.querySelector('.hero2 img.poster');if(!im)return;var cs=getComputedStyle(im);if(cs.position!=='absolute'){v.style.inset='auto';var hb=document.querySelector('.hero2').getBoundingClientRect();v.style.top=(im.getBoundingClientRect().top-hb.top)+'px';v.style.left='0';v.style.right='0';v.style.height=im.offsetHeight+'px';v.style.webkitMaskImage=cs.webkitMaskImage;v.style.maskImage=cs.maskImage;v.style.objectPosition=cs.objectPosition}else{v.style.cssText=''}}
   fit();addEventListener('resize',fit);addEventListener('load',fit);
@@ -328,4 +328,18 @@ els.forEach(function(el){io.observe(el);});
       var p=v.play();if(p&&p.catch)p.catch(function(){});}
     else if(v)v.pause();});},{threshold:.25});
   im.forEach(function(i){io.observe(i);});
+})();
+
+/* v103: emerald leaves and gold molecules in the corners of blocks */
+(function(){
+  var cards='.qz,.mis-box,.mono,.contact,.profile,.sch-card,.cta-band,.inv-t,.cmp,.sa-key,.bio-l,.ebook',skip='.hero2,.pban,.prod,#catalog,#shop';
+  function put(h,k,c){if(h.querySelector(':scope>.gd'))return;if(getComputedStyle(h).position==='static')h.style.position='relative';h.style.isolation='isolate';
+    var b=document.createElement('span');b.className='gd '+c;b.setAttribute('aria-hidden','true');b.innerHTML='<i class="gd-'+k+'"></i>';h.appendChild(b);}
+  var n=0;
+  document.querySelectorAll('main section').forEach(function(s){
+    if(s.matches(skip)||!s.querySelector('.wrap'))return;
+    var list=[].slice.call(s.querySelectorAll(cards)).filter(function(e){return !e.parentElement.closest(cards)});
+    list.forEach(function(e){n++;put(e,n%2?'mol':'leaf','gd-c gd-'+(n%4))});
+    if(!list.length||s.querySelector('.sh')){n++;put(s,n%2?'mol':'leaf','gd-s gd-'+(n%4))}
+  });
 })();
