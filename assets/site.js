@@ -343,3 +343,6 @@ els.forEach(function(el){io.observe(el);});
     if(!list.length||s.querySelector('.sh')){n++;put(s,n%2?'mol':'leaf','gd-s gd-'+(n%4))}
   });
 })();
+/* v105: tile "149" opens the full list */
+(function(){var d=document.getElementById('pubs');if(!d)return;function o(){if(location.hash==='#pubs')d.open=true;}
+[].forEach.call(document.querySelectorAll('a[href="#pubs"]'),function(a){a.addEventListener('click',function(){d.open=true;});});addEventListener('hashchange',o);o();})();
