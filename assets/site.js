@@ -119,7 +119,8 @@ $$('[data-more]').forEach(function(b){var box=document.getElementById(b.dataset.
   $$('[data-filter="'+b.dataset.more+'"] button').forEach(function(f){f.addEventListener('click',function(){box.classList.remove('short');b.remove();});});});
 
 /* channel video: YouTube player only after a click (keeps the page light) */
-$$('.mf-v').forEach(function(b){b.addEventListener('click',function(){var v=document.createElement('video');
+$$('.mf-v').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.yt){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label')||'YouTube';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.className='mf-if';f.style.border='0';b.replaceWith(f);return;}
+  var v=document.createElement('video');
   v.src=b.dataset.src;v.controls=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';v.className='mf-if';v.poster=b.querySelector('img').src;
   b.replaceWith(v);var p=v.play();if(p&&p.catch)p.catch(function(){});});});
 
@@ -188,10 +189,12 @@ var lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.setAttr
 lb.innerHTML='<button type="button" class="lb-x" aria-label="Закрити">×</button><button type="button" class="lb-nav lb-p" aria-label="Попередній">‹</button><button type="button" class="lb-nav lb-n" aria-label="Наступний">›</button><figure style="margin:0;text-align:center"><img alt=""><figcaption class="lb-cap"></figcaption></figure>';
 document.body.appendChild(lb);
 var im=lb.querySelector('img'),cap=lb.querySelector('.lb-cap'),cur=0,last=null;
-function show(i){cur=(i+links.length)%links.length;var a=links[cur];im.src=a.getAttribute('href');var t=a.querySelector('img');im.alt=t?t.alt:'';var b=a.querySelector('b'),s=a.querySelector('small');cap.textContent=(b?b.textContent:'')+(s?' · '+s.textContent:'');}
-function open(i){last=document.activeElement;show(i);lb.hidden=false;document.documentElement.classList.add('lb-open');requestAnimationFrame(function(){lb.classList.add('on');});lb.querySelector('.lb-x').focus();}
+var grp=links;
+function show(i){cur=(i+grp.length)%grp.length;var a=grp[cur];im.src=a.getAttribute('href');var t=a.querySelector('img');im.alt=t?t.alt:'';var b=a.querySelector('b'),s=a.querySelector('small');cap.textContent=b?b.textContent+(s?' · '+s.textContent:''):(a.getAttribute('data-g')?a.textContent:'');if(!t)im.alt=cap.textContent;}
+function open(a){last=document.activeElement;var g=a.getAttribute('data-g');grp=links.filter(function(l){return l.getAttribute('data-g')===g;});show(grp.indexOf(a));lb.hidden=false;document.documentElement.classList.add('lb-open');requestAnimationFrame(function(){lb.classList.add('on');});lb.querySelector('.lb-x').focus();}
 function close(){lb.classList.remove('on');document.documentElement.classList.remove('lb-open');setTimeout(function(){lb.hidden=true;im.removeAttribute('src');},200);if(last)last.focus();}
-links.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();open(i);});});
+links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});
+[].forEach.call(document.querySelectorAll('a[data-lb-open]'),function(b){var f=document.querySelector('a[data-lb][data-g="'+b.getAttribute('data-lb-open')+'"]');if(f)b.addEventListener('click',function(e){e.preventDefault();open(f);});});
 lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-x'))close();});
 lb.querySelector('.lb-p').addEventListener('click',function(){show(cur-1);});
 lb.querySelector('.lb-n').addEventListener('click',function(){show(cur+1);});
@@ -346,3 +349,9 @@ els.forEach(function(el){io.observe(el);});
 /* v105: tile "149" opens the full list */
 (function(){var d=document.getElementById('pubs');if(!d)return;function o(){if(location.hash==='#pubs')d.open=true;}
 [].forEach.call(document.querySelectorAll('a[href="#pubs"]'),function(a){a.addEventListener('click',function(){d.open=true;});});addEventListener('hashchange',o);o();})();
+/* v111: tile "18" opens the list at the certificates and patents */
+(function(){var d=document.getElementById('pubs'),h=document.getElementById('pat');if(!d||!h)return;
+function o(){d.open=true;var s=d.querySelector('.pub-sc');requestAnimationFrame(function(){s.scrollTop=h.getBoundingClientRect().top-s.getBoundingClientRect().top+s.scrollTop-6;d.scrollIntoView({block:'start',behavior:'smooth'});});}
+[].forEach.call(document.querySelectorAll('a[href="#pat"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();o();});});
+if(location.hash==='#pat')o();
+})();
