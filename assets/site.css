@@ -2624,3 +2624,8 @@ html body .hero2 .hero-ph{margin:12px 0 0;max-width:36ch;font-size:19px;line-hei
 html body .hero2 .hero-ph+.sub{margin-top:10px}
 @media (max-width:860px){html body .hero2 .hero-ph{font-size:17px;margin-top:14px;text-wrap:wrap}html body .hero2 .hero-ph+.sub{margin-top:12px!important}}
 @media (min-width:861px) and (max-height:820px){html body .hero2 .hero2-l{margin-top:-30px}html body .hero2 .hero2-l .cta{margin-top:18px}}
+/* v110: слоган у шапках розділів і внизу сторінок */
+html body .pban .ban-ph{position:relative;z-index:1;margin:18px 0 0;padding:2px 0 2px 14px;max-width:40ch;border-left:2px solid #D8A854;font-size:15px;line-height:1.4;font-weight:500;color:#8A6420;text-wrap:balance}
+html body .pban.drk .ban-ph{color:#F6DA92!important;border-left-color:#F6DA92}
+html body .ft .ft-ph{margin:8px 0 0;max-width:36ch;font-size:12.5px;line-height:1.45;color:#F6DA92!important;text-wrap:balance}
+@media (max-width:860px){html body .pban .ban-ph{font-size:14px;margin-top:14px;text-wrap:wrap}}
