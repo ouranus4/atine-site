@@ -2616,3 +2616,6 @@ html body .pub-all li a{color:#0A676B;text-decoration:underline}
 html body .pub-all h4{margin:18px 0 0;font-size:14px;font-weight:600;color:#8A6420}
 html body .sv-doc .cert-im{aspect-ratio:1/1}html body .sv-doc .cert-im img{object-fit:contain;object-position:center}
 @media (min-width:1121px){html body .sv-grid.sv-doc{grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+/* v108: примітка внизу сторінок */
+html body .ft .ft-note{margin:10px 0 0;max-width:none;font-size:12.5px;line-height:1.5;color:#4A6266;text-align:center}
+@media (max-width:860px){html body .ft .ft-note{text-align:left}}
